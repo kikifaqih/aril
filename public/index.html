@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f5f7f5" />
+  <meta name="description" content="Kalkulator HPP, harga jual, dan keuntungan untuk usaha kuliner." />
+  <title>UsahaKalku — Kelola HPP & Harga Jual</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">u<span>k</span></div>
+        <div><strong>usahakalku</strong><small>kelola usaha lebih pasti</small></div>
+      </div>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Navigasi utama">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">▦</span><span>Dashboard</span></button>
+        <button class="nav-item" data-view="menus"><span class="nav-icon">☷</span><span>Menu & HPP</span><span class="nav-count" id="menuCount">0</span></button>
+        <button class="nav-item" data-view="ingredients"><span class="nav-icon">◈</span><span>Data Bahan</span></button>
+        <button class="nav-item" data-view="bundles"><span class="nav-icon">▧</span><span>Bundling</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="side-tip"><div class="tip-icon">✦</div><strong>Catat biaya kecil</strong><p>Biaya kemasan dan operasional ikut menentukan keuntungan.</p></div>
+        <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span><span>Pengaturan</span></button>
+        <div class="profile-mini"><div class="avatar">U</div><div><strong>Usaha Saya</strong><small>Workspace lokal</small></div><span class="profile-dots">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Buka navigasi">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="breadcrumbCurrent">Dashboard</strong></div>
+        <div class="top-actions"><span class="local-pill"><i></i> Data tersimpan lokal</span><button class="top-avatar" aria-label="Profil">U</button></div>
+      </header>
+
+      <div class="page-content">
+        <section class="view active" id="view-dashboard">
+          <div class="page-heading"><div><div class="eyebrow">RINGKASAN USAHA</div><h1>Dashboard</h1><p>Pantau biaya, harga jual, dan performa menu kamu.</p></div><button class="btn btn-primary" data-action="new-menu"><span>＋</span> Tambah menu</button></div>
+          <div class="metrics-grid">
+            <article class="metric-card"><div class="metric-top"><span>Total menu</span><span class="metric-icon green">☷</span></div><div class="metric-value" id="metricMenus">0</div><div class="metric-foot"><span class="dot green-dot"></span> Menu terdaftar</div></article>
+            <article class="metric-card"><div class="metric-top"><span>Rata-rata margin</span><span class="metric-icon purple">％</span></div><div class="metric-value" id="metricMargin">0%</div><div class="metric-foot">Dari seluruh menu</div></article>
+            <article class="metric-card"><div class="metric-top"><span>Rata-rata HPP real</span><span class="metric-icon orange">◉</span></div><div class="metric-value" id="metricHpp">Rp0</div><div class="metric-foot">Termasuk biaya operasional</div></article>
+            <article class="metric-card"><div class="metric-top"><span>Rata-rata harga jual</span><span class="metric-icon blue">↗</span></div><div class="metric-value" id="metricPrice">Rp0</div><div class="metric-foot">Harga jual offline</div></article>
+          </div>
+          <div class="dashboard-grid">
+            <section class="panel menu-performance"><div class="panel-heading"><div><h2>Performa menu</h2><p>Ringkasan keuntungan per produk</p></div><button class="text-button" data-action="go-menus">Lihat semua <span>→</span></button></div><div id="dashboardMenuList" class="performance-list"><div class="skeleton"></div></div></section>
+            <section class="panel quick-panel"><div class="panel-heading"><div><h2>Akses cepat</h2><p>Kelola data usaha kamu</p></div></div><div class="quick-actions"><button data-action="new-menu"><span class="quick-icon mint">＋</span><span><strong>Tambah menu</strong><small>Hitung HPP produk baru</small></span><b>→</b></button><button data-action="new-ingredient"><span class="quick-icon lilac">◈</span><span><strong>Tambah bahan</strong><small>Catat harga dan satuan</small></span><b>→</b></button><button data-action="go-bundles"><span class="quick-icon peach">▧</span><span><strong>Buat bundling</strong><small>Simulasikan paket promo</small></span><b>→</b></button></div><div class="tip-banner"><span>✦</span><div><strong>Ingat, HPP bukan cuma bahan.</strong><p>Tambahkan biaya kemasan dan biaya operasional agar perhitungan lebih realistis.</p></div></div></section>
+          </div>
+          <div class="panel formula-panel"><div class="formula-copy"><div class="eyebrow">CARA HITUNG</div><h2>Dari bahan hingga keuntungan real.</h2><p>UsahaKalku membantu kamu melihat biaya per porsi secara lebih lengkap sebelum menentukan harga.</p></div><div class="formula-flow"><div><small>01 · BAHAN</small><strong>Biaya resep</strong></div><b>＋</b><div><small>02 · KEMASAN</small><strong>Packaging</strong></div><b>＋</b><div><small>03 · OPERASIONAL</small><strong>Overhead</strong></div><b>=</b><div class="formula-result"><small>HPP REAL</small><strong>Biaya total</strong></div></div></div>
+        </section>
+
+        <section class="view" id="view-menus">
+          <div class="page-heading"><div><div class="eyebrow">PRODUK & RESEP</div><h1>Menu & HPP</h1><p>Kelola resep, lihat rincian biaya, dan tentukan harga jual.</p></div><button class="btn btn-primary" data-action="new-menu"><span>＋</span> Tambah menu</button></div>
+          <div class="toolbar"><div class="search-box"><span>⌕</span><input id="menuSearch" type="search" placeholder="Cari nama menu..." /></div><div class="toolbar-right"><span class="muted-text" id="menuSummary">0 menu</span><a class="btn btn-outline" href="/api/export.csv">↓ Export CSV</a></div></div>
+          <div id="menuCards" class="menu-card-list"></div>
+        </section>
+
+        <section class="view" id="view-ingredients">
+          <div class="page-heading"><div><div class="eyebrow">MASTER BAHAN BAKU</div><h1>Data Bahan</h1><p>Perbarui harga beli bahan. HPP menu akan ikut dihitung ulang otomatis.</p></div><button class="btn btn-primary" data-action="new-ingredient"><span>＋</span> Tambah bahan</button></div>
+          <div class="info-strip"><span>✦</span><div><strong>Gunakan satuan yang konsisten.</strong><p>Contoh: harga beli ayam untuk 1.000 gram, lalu isi pemakaian resep dalam gram.</p></div></div>
+          <div class="panel table-panel"><div class="panel-heading"><div><h2>Daftar bahan baku</h2><p id="ingredientSummary">0 bahan terdaftar</p></div><div class="search-box compact"><span>⌕</span><input id="ingredientSearch" type="search" placeholder="Cari bahan..." /></div></div><div class="table-wrap"><table><thead><tr><th>Nama bahan</th><th>Harga beli</th><th>Jumlah beli</th><th>Biaya per satuan</th><th></th></tr></thead><tbody id="ingredientRows"></tbody></table></div></div>
+        </section>
+
+        <section class="view" id="view-bundles">
+          <div class="page-heading"><div><div class="eyebrow">PAKET & PROMO</div><h1>Bundling & Diskon</h1><p>Pastikan harga promo tetap memberikan keuntungan.</p></div><button class="btn btn-primary" data-action="new-bundle"><span>＋</span> Buat bundling</button></div>
+          <div class="info-strip"><span>▧</span><div><strong>Simulasi sebelum promo dijalankan.</strong><p>Tambahkan beberapa menu, tentukan diskon, lalu periksa profit dan margin paket.</p></div></div>
+          <div id="bundleList" class="bundle-grid"></div>
+        </section>
+
+        <section class="view" id="view-settings">
+          <div class="page-heading"><div><div class="eyebrow">KONFIGURASI</div><h1>Pengaturan</h1><p>Sesuaikan asumsi biaya dan target keuntungan usaha.</p></div></div>
+          <form id="settingsForm" class="settings-layout">
+            <section class="panel settings-card"><div class="panel-heading"><div><h2>Biaya operasional</h2><p>Biaya di luar bahan dan kemasan.</p></div><span class="settings-icon">⚙</span></div><label class="field-label" for="operationalPct">Overhead / biaya operasional (%)</label><div class="input-with-suffix"><input id="operationalPct" name="operational_pct" type="number" min="0" max="500" step="0.1" required /><span>%</span></div><p class="field-help">Dihitung dari HPP bahan + kemasan. Contoh: gas, listrik, sewa, dan tenaga kerja.</p><div class="field-divider"></div><label class="field-label" for="targetMargin">Target margin keuntungan (%)</label><div class="input-with-suffix"><input id="targetMargin" name="target_margin" type="number" min="0" max="90" step="0.1" required /><span>%</span></div><p class="field-help">Dipakai untuk menyarankan harga jual offline dan marketplace.</p><div class="field-divider"></div><label class="field-label" for="roundTo">Pembulatan harga</label><div class="input-with-prefix"><span>Rp</span><input id="roundTo" name="round_to" type="number" min="1" step="1" required /></div><p class="field-help">Contoh 500 berarti rekomendasi harga dibulatkan ke atas per Rp500.</p></section>
+            <section class="panel settings-card"><div class="panel-heading"><div><h2>Biaya marketplace</h2><p>Masukkan estimasi total potongan setiap platform.</p></div><span class="settings-icon">⌁</span></div><div class="platform-setting"><div class="platform-brand go">G</div><div class="platform-name"><strong>GoFood</strong><small>Fee platform</small></div><div class="input-with-suffix small-input"><input id="gofoodFee" name="gofood_fee" type="number" min="0" max="95" step="0.1" required /><span>%</span></div></div><div class="platform-setting"><div class="platform-brand grab">g</div><div class="platform-name"><strong>GrabFood</strong><small>Fee platform</small></div><div class="input-with-suffix small-input"><input id="grabfoodFee" name="grabfood_fee" type="number" min="0" max="95" step="0.1" required /><span>%</span></div></div><div class="platform-setting"><div class="platform-brand shopee">S</div><div class="platform-name"><strong>ShopeeFood</strong><small>Fee platform</small></div><div class="input-with-suffix small-input"><input id="shopeefoodFee" name="shopeefood_fee" type="number" min="0" max="95" step="0.1" required /><span>%</span></div></div><div class="field-divider"></div><div class="calculation-note"><strong>Catatan perhitungan</strong><p>Harga marketplace dihitung agar setelah dikurangi fee, pendapatan dapat menutup HPP real dan mencapai target margin. Fee sebenarnya dapat berbeda sesuai kontrak dan promo platform.</p></div></section>
+            <div class="settings-save"><span id="settingsStatus" class="muted-text">Perubahan akan diterapkan ke semua menu.</span><button class="btn btn-primary" type="submit">Simpan pengaturan</button></div>
+          </form>
+        </section>
+        <footer class="page-footer"><span>UsahaKalku <b>·</b> Kalkulasi usaha jadi lebih jelas.</span><span>Versi 1.0 <b>·</b> Data tersimpan pada perangkat/server ini.</span></footer>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-header"><div><div class="eyebrow" id="modalEyebrow">FORM DATA</div><h2 id="modalTitle">Tambah data</h2></div><button class="modal-close" id="modalClose" aria-label="Tutup">×</button></div><div class="modal-body" id="modalBody"></div></div></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

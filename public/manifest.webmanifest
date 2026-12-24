@@ -1,0 +1,9 @@
+{
+  "name": "UsahaKalku — HPP & Harga Jual",
+  "short_name": "UsahaKalku",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f7f5",
+  "theme_color": "#f5f7f5",
+  "description": "Kalkulator HPP dan harga jual untuk usaha kuliner."
+}
