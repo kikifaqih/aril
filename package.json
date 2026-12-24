@@ -1,0 +1,9 @@
+{
+  "name": "usahakalku",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aplikasi kalkulator HPP dan harga jual untuk usaha F&B kecil",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=22.5" }
+}
